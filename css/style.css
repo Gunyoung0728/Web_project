@@ -3,3 +3,9 @@ body {
     background-color: #16141c;
     color: #f3ead8;
 }
+/* 구도 확인용 스타일 */
+.scene {
+    border: 1px dashed #f3ead8;
+    margin: 16px;
+    padding: 16px;
+}

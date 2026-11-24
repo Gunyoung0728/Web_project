@@ -7,8 +7,44 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <H1>MiNi</H1>
+    <!-- 로고는 화면에서 움직이게 하기위해 섹션 밖으로 -->
+    <h1 class="logo" id="logo">MiNi</h1>
 
+    <main>
+        <!-- 히어로 섹션(로고 화면) -->
+        <section class="hero scene" id="hero">
+            <p class="hero-text">이곳은 히어로 페이지입니다. 아마도 로고 화면이 될 듯 합니다.</p>
+        </section>
+
+        <!-- 멍때리기 좋은 페이지 -->
+        <section class="fire scene" id="fire">
+            <p class="fire-hint">마음에 드는 걸 골라 불 속에 넣어보세요</p>
+            <div class="fire" id="fire-container">
+                <div class="fire-flame">불꽃 자리</div>
+                <div class="fire-logs">장작 자리</div>
+            </div>
+        
+            <ul class="game-objects">
+                <li><button class="game-object" type="button" data-game="rsp">가위바위보</button></li>
+                <li><button class="game-object" type="button" data-game="number">숫자맞추기</button></li>
+                <li><button class="game-object" type="button" data-game="timer">10초 맞추기</button></li>
+                <li><button class="game-object" type="button" data-game="memory">기억력테스트</button></li>
+                <li><button class="game-object" type="button" data-game="reaction">반응속도</button></li>
+            </ul>
+        </section>
+
+        <!-- 게임 화면(공통된 게임 틀) -->
+        <section class="game scene" id="game">
+            <header class="game-header">
+                <h2 class="game-title" id="game-title">게임 타이틀</h2>
+                <button class="game-exit" id="game-exit">나가기</button>
+            </header>
+
+            <!-- js로 안에 채워넣기 -->
+            <div class="game-stage" id="game-stage"></div>
+        </section>
+
+    </main>
     <script src="js/main.js" defer></script>
 </body>
 </html>
