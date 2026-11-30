@@ -1,11 +1,86 @@
-/* 임시 확인용 스타일 */
-body {
-    background-color: #16141c;
-    color: #f3ead8;
+/* 
+===============
+폰트 설정 
+===============
+*/
+@font-face {
+    font-family: "Paperlogy";
+    src: url("C:\Users\rjsdu\Desktop\web_project\assets\fonts\Paperlogy-4Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
 }
-/* 구도 확인용 스타일 */
+
+@font-face {
+    font-family: "Paperlogy";
+    src: url("C:\Users\rjsdu\Desktop\web_project\assets\fonts\Paperlogy-7Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-display: swap;
+}
+
+/*
+=======================
+기본 스타일(임시)
+디자인 변수 설정
+=======================
+*/
+:root {
+    /* 히어로 섹션(낮) */
+    --color-bg: #f3ead8;
+    --color-text: #2e2824;
+    --color-text-soft: #33302d;
+
+    /* 히어로 섹션 (밤) */
+    --color-bg-night: #15131b;
+
+    /* 불 */
+    --color-fire-outer: #e66633;
+    --color-fire-inner: #ebb84c;
+
+    /* 글꼴 */
+    --font-base: "Paperlogy", "Apple SD Gothic Neo", "sans-serif";
+    --font-title: var(--font-base);
+}
+
+/* 
+======================
+기본 규칙
+====================== 
+*/
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: var(--font-base);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+/* 
+========================
+임시 방편 장면 구분선 
+========================
+*/
 .scene {
-    border: 1px dashed #f3ead8;
+    border: 1px dashed var(--color-text-soft);
     margin: 16px;
     padding: 16px;
 }
+
+
+
+
+
+
