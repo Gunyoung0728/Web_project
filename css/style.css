@@ -5,14 +5,14 @@
 */
 @font-face {
     font-family: "Paperlogy";
-    src: url("C:\Users\rjsdu\Desktop\web_project\assets\fonts\Paperlogy-4Regular.ttf") format("truetype");
+    src: url("../assets/fonts/Paperlogy-4Regular.ttf") format("truetype");
     font-weight: 400;
     font-display: swap;
 }
 
 @font-face {
     font-family: "Paperlogy";
-    src: url("C:\Users\rjsdu\Desktop\web_project\assets\fonts\Paperlogy-7Bold.ttf") format("truetype");
+    src: url("../assets/fonts/Paperlogy-7Bold.ttf") format("truetype");
     font-weight: 700;
     font-display: swap;
 }
@@ -37,7 +37,7 @@
     --color-fire-inner: #ebb84c;
 
     /* 글꼴 */
-    --font-base: "Paperlogy", "Apple SD Gothic Neo", "sans-serif";
+    --font-base: "Paperlogy", "Apple SD Gothic Neo", sans-serif;
     --font-title: var(--font-base);
 }
 
