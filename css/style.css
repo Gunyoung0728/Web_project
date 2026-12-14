@@ -125,19 +125,19 @@ button {
 
 .is-started .title-group {
     --font-size: 2.5rem;
-    top:3vh;
+    top: 3vh;
     transform: translate(-50%, 0);
 }
 
 /* 설명줄을 글자 하나하나로 */
-.subtitle-char{
+.subtitle-char {
     display: inline-block;
     transition: 
-        transform 1s cubic-bezier(0.2, 0.7, 0.3, 1),
-        opacity 1s ease;
+        transform 0.8s cubic-bezier(0.2, 0.7, 0.3, 1),
+        opacity 0.8s ease;
 }
 
-.is-started .subtitle-char{
+.is-started .subtitle-char {
     transform: 
         translate(var(--scatter-x), var(--scatter-y))
         rotate(var(--scatter-r));
@@ -166,6 +166,87 @@ button {
     white-space: nowrap;
 }
 
+/* 
+==========================================
+불멍 장면 (임시로 이모티콘, 디자인은 공부중)
+===========================================
+*/
 
+.fire {
+    background-color: var(--color-bg-night);
+}
 
+.fire-hint {
+    position: absolute;
+    top: calc(3vh + 3rem);
+    left: 50%;
+    transform: translate(-50%);
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-soft);
+    white-space: nowrap;
+}
 
+.fire-container {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.fire-emoji {
+    display: block;
+    font-size: clamp(5rem, 15vmin, 10rem);
+    line-height: 1;
+}
+
+.game-objects {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+}
+
+.game-object {
+    position: absolute;
+    transform: translate(
+        calc(-50% + var(--drag-x, 0px)),
+        calc(-50% + var(--drag-y, 0px))
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    border: none;
+    background: none;
+    cursor: grab;
+    pointer-events: auto;
+    transition: transform 0.4s ease-out;
+    touch-action: none;
+    user-select: none;
+}
+
+/* 게임 아이콘 드래그 중 */
+.game-object.is-dragging {
+    cursor: grabbing;
+    transition: none;
+    z-index: 5;
+}
+
+.game-objsect-icon {
+    font-size: clamp(2rem, 6vmin, 3rem);
+    line-height: 1;
+}
+
+.game-object-name {
+    font-size: 0.8rem;
+    color: var(--color-text-soft);
+}
+
+.game-object[data-game="rsp"] {left: 20%; top: 30%;}
+.game-object[data-game="updown"] {left: 78%; top: 38%;}
+.game-object[data-game="timer"] {left: 16%; top: 70%;}
+.game-object[data-game="reaction"] {left: 84%; top: 70%;}

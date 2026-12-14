@@ -6,14 +6,14 @@ console.log("메인 js 연결 확인");
 // =========
 
 const heroScene = document.getElementById("hero");
-const tireScene = document.getElementById("tire");
+const fireScene = document.getElementById("fire");
 const subtitle = document.getElementById("subtitle");
 
 //설명줄 쪼개기(흩어지는 효과를 위해서)
 function splitSubtitle() {
   const text = subtitle.textContent.trim();
 
-  //화면에서는 문장 전체를 읽도록
+  //화면에서는 문장 전체를 읽도록(접근성)
   subtitle.setAttribute("aria-label", text);
   subtitle.textContent = "";
 
@@ -41,7 +41,7 @@ function splitSubtitle() {
     subtitle.appendChild(span);
   }
 }
-splitSubtitle()
+splitSubtitle();
 
 //장면 전환 함수(타이틀 > 불멍)
 function showScene(nextScene) {
@@ -60,7 +60,7 @@ function startFire() {
   subtitle.style.fontSize = getComputedStyle(subtitle).fontSize;
 
   document.body.classList.add("is-started");
-  showScene(tireScene);
+  showScene(fireScene);
 }
 
 //타이틀 페이지에서 아무 곳이나 클릭하면 불멍 페이지로
@@ -74,4 +74,57 @@ document.addEventListener("keydown", function(event) {
   if (isStartKey && isOnHero) {
     startFire();
   }
+});
+
+// =================
+// 게임 아이콘 드래그
+// =================
+
+const gameObjects = document.querySelectorAll(".game-object");
+
+gameObjects.forEach(function (object) {
+  let startX = 0;
+  let startY = 0;
+  let isDragging = false;
+
+  //잡기
+  object.addEventListener("pointerdown", function (event){
+    isDragging = true;
+    startX = event.clientX;
+    startY = event.clientY;
+
+    object.classList.add("is-dragging");
+
+    object.setPointerCapture(event.pointerId);
+  });
+  
+
+  //끌기
+  object.addEventListener("pointermove", function (event){
+    if (!isDragging) {
+      return;
+    }
+
+    const moveX = event.clientX - startX;
+    const moveY = event.clientY - startY;
+
+    object.style.setProperty("--drag-x", `${moveX}px`);
+    object.style.setProperty("--drag-y", `${moveY}px`);
+  });
+
+  //놓기
+  function endDrag() {
+    if (!isDragging) {
+      return;
+    }
+
+    isDragging = false;
+    object.classList.remove("is-dragging");
+
+    object.style.setProperty("--drag-x", '0px');
+    object.style.setProperty("--drag-y", '0px');
+  }
+
+  object.addEventListener("pointerup", endDrag);
+  object.addEventListener("pointercancel", endDrag);
 });
