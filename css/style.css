@@ -24,12 +24,12 @@
 =======================
 */
 :root {
-    /* 히어로 섹션(낮) */
-    --color-bg: #f3ead8;
-    --color-text: #2e2824;
-    --color-text-soft: #33302d;
+    /* 히어로 섹션(타이틀) */
+    --color-bg: #0e0d12;
+    --color-text: #ffffff;
+    --color-text-soft: #d8d0fa;
 
-    /* 히어로 섹션 (밤) */
+    /* 히어로 섹션 (불멍) */
     --color-bg-night: #15131b;
 
     /* 불 */
@@ -92,6 +92,8 @@ button {
 ==================
  */
 .title-group {
+    --font-size: clamp(6rem, min(24vw, 45vh), 20rem);
+
     position: fixed;
     top: 50%;
     left: 50%;
@@ -105,15 +107,16 @@ button {
     margin: 0;
     font-family: var(--font-title);
     font-weight: 700;
-    font-size: clamp(6rem, 24vw, 20rem);
+    font-size: var(--font-size);
     line-height: 0.9;
     letter-spacing: -0.04em;
 }
 
 .subtitle {
     margin: 0.5em 0 0;
-    font-size: clamp(0.95rem, 1.8vw, 1.3rem);
+    font-size: min(1.1rem, calc(var(--font-size) * 0.13));
     color: var(--color-text-soft);
+    word-break: keep-all;
 }
 
 /* 
