@@ -80,6 +80,16 @@ document.addEventListener("keydown", function(event) {
 // 게임 아이콘 드래그
 // =================
 
+//x,y가 불 근처인지 확인
+function isAroundFire(x, y) {
+  const rect = fireContainer.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+  const distance = Math.hypot(x - centerX, y - centerY);
+
+  return distance < rect.width;
+}
+
 const gameObjects = document.querySelectorAll(".game-object");
 
 gameObjects.forEach(function (object) {
@@ -110,16 +120,31 @@ gameObjects.forEach(function (object) {
 
     object.style.setProperty("--drag-x", `${moveX}px`);
     object.style.setProperty("--drag-y", `${moveY}px`);
+
+    //불 근처에 오면 불이 커지도록
+    if (isAroundFire(event.clientX, event.clientY)) {
+      fireContainer.classList.add("is-around");
+    } else {
+      fireContainer.classList.remove("is-around");
+    }
   });
 
   //놓기
-  function endDrag() {
+  function endDrag(event) {
     if (!isDragging) {
       return;
     }
 
     isDragging = false;
     object.classList.remove("is-dragging");
+    fireContainer.classList.remove("is-around");
+
+    //불 위에 위치하면 게임 실행
+    if (isAroundFire(event.clientX, event.clientY)) {
+      const gameId = object.dataset.game;
+      const gameName = object.querySelector(".game-object-name").textContent;
+      openGame(gameId, gameName);
+    }
 
     object.style.setProperty("--drag-x", '0px');
     object.style.setProperty("--drag-y", '0px');
@@ -128,3 +153,53 @@ gameObjects.forEach(function (object) {
   object.addEventListener("pointerup", endDrag);
   object.addEventListener("pointercancel", endDrag);
 });
+
+//==================
+//게임 열기 / 닫기
+//==================
+
+const gameScene = document.getElementById("game");
+const gameTitle = document.getElementById("game-title");
+const gameStage = document.getElementById("game-stage");
+const gameExit = document.getElementById("game-exit");
+const fireContainer = document.getElementById("fire-container");
+
+const games = {};
+
+//지금 실행하고 있는 게임
+let currentGameId = null;
+
+//게임 오픈
+function openGame(gameId, gameName) {
+  currentGameId = gameId;
+  gameTitle.textContent = gameName;
+  gameStage.innerHTML = "";
+
+  const game = games[gameId];
+
+  if (game) {
+    game.start(gameStage);
+  } else {
+    gameStage.textContent = "준비 중인 게임이에요";
+  }
+
+  showScene(gameScene);
+}
+
+//게임 닫기 > 불멍
+function closeGame() {
+  const game = games[currentGameId];
+
+  if (game && game.stop) {
+    game.stop();
+  }
+
+  currentGameId = null;
+  gameStage.innerHTML = "";
+  showScene(fireScene);
+}
+
+gameExit.addEventListener("click", closeGame);
+
+
+

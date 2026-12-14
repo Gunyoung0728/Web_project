@@ -192,11 +192,20 @@ button {
     top: 55%;
     left: 50%;
     transform: translate(-50%, -50%);
+    transition: transform 0.3s ease;
 }
 
-.fire-emoji {
-    display: block;
-    font-size: clamp(5rem, 15vmin, 10rem);
+.fire-container.is-around {
+    transform: translate(-50%, -50%) scale(1.3);
+}
+
+.fire-flame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    font-size: clamp(7rem, 24vmin, 14rem);
     line-height: 1;
 }
 
@@ -236,7 +245,7 @@ button {
     z-index: 5;
 }
 
-.game-objsect-icon {
+.game-object-icon {
     font-size: clamp(2rem, 6vmin, 3rem);
     line-height: 1;
 }
@@ -250,3 +259,50 @@ button {
 .game-object[data-game="updown"] {left: 78%; top: 38%;}
 .game-object[data-game="timer"] {left: 16%; top: 70%;}
 .game-object[data-game="reaction"] {left: 84%; top: 70%;}
+
+/* 
+=======================
+게임 화면(임시)
+======================= 
+*/
+
+.game {
+    background-color: var(--color-bg-night);
+}
+
+.game-header {
+    position: absolute;
+    top: calc(3vh + 3rem);
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.game-title {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.game-exit {
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--color-text-soft);
+    border-radius: 999px;
+    background: none;
+    color: var(--color-text-soft);
+    font-size: 0,85rem;
+    cursor: pointer;
+}
+
+.game-stage {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(90vw, 480px);
+    text-align: center;
+}
+
+
