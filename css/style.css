@@ -292,7 +292,7 @@ button {
     border-radius: 999px;
     background: none;
     color: var(--color-text-soft);
-    font-size: 0,85rem;
+    font-size: 0.85rem;
     cursor: pointer;
 }
 
@@ -316,7 +316,7 @@ button {
 */
 
 /* 게임 결과, 안내 */
-.game-message {
+.game-msg {
     margin: 0 0 1rem;
     font-size: 1.4rem;
 }
@@ -373,6 +373,7 @@ button {
 
 .game-info {
     margin: 1.5rem 0 0;
+    font-size: 1rem;
     color: var(--color-text-soft);
 }
 
@@ -444,8 +445,34 @@ button {
     transform: scale(0.95);
 }
 
+.game.red {
+    background-color: #d44840;
+}
 
+.game.green {
+    background-color: #119b4b;
+}
 
+.reaction-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    flex: 1;
+    cursor: pointer;
+    user-select: none;
+}
+
+#reaction-panel {
+    height: 30vh;
+    margin: auto 0;
+    white-space: nowrap;
+    background: none;
+    border: none;
+    font-size: clamp(2.5rem, 10vmin, 5rem);
+    cursor: pointer;
+    user-select: none;
+}
 
 
 
