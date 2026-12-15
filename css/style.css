@@ -311,7 +311,7 @@ button {
 
 /* 
 =======================
-게임 공통 화면 UI
+게임 화면 UI
 ======================= 
 */
 
@@ -375,5 +375,78 @@ button {
     margin: 1.5rem 0 0;
     color: var(--color-text-soft);
 }
+
+.game-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-height: 30vh;
+    margin: auto 0;
+    font-size: clamp(4rem, 20vmin, 10rem);
+    font-variant-numeric: tabular-nums;
+    border: 1px solid var(--color-text-soft);
+    border-radius: 16px;
+    background-color: #2a2734;
+}
+
+.game-form {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+/* flex적용이랑 hidden적용이랑 충돌해서 먼저 적용되도록 히기 위함 */
+[hidden] {
+    display: none !important;
+}
+
+.game-input {
+    width: 7em;
+    padding: 0.6rem 1rem;
+    font: inherit;
+    font-size: 1.5rem;
+    text-align: center;
+    color: var(--color-text);
+    border: 1px solid var(--color-text-soft);
+    border-radius: 12px;
+    background-color: #2a2734;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.game-input::-webkit-inner-spin-button,
+.game-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.game-input:focus {
+    outline: #7868b6;
+    border-color: var(--color-fire-inner);
+}
+
+.game-button {
+    padding: 0.6rem 1.5rem;
+    font-size: 1.1rem;
+    color: var(--color-bg);
+    background-color: var(--color-fire-inner);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.game-button:hover {
+    transform: scale(1.05);
+}
+
+.game-button:active{
+    transform: scale(0.95);
+}
+
+
+
+
+
 
 
