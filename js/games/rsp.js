@@ -54,7 +54,7 @@ games.rsp = {
           const me = button.dataset.hand;
 
           const handNames = Object.keys(RSP_HANDS);
-          const computer = handNames[Math.floor(Math.random() * handNames,length)];
+          const computer = handNames[Math.floor(Math.random() * handNames.length)];
 
           const result = WinLoseRsp(me, computer);
 
@@ -65,9 +65,18 @@ games.rsp = {
             message.textContent = "이겼습니다!!";
           } else if (result === "lose") {
             loseCount = loseCount + 1;
-            message.textContent = "이겼습니다!!";
+            message.textContent = "졌습니다..ㅠㅠ";
+          } else {
+            drawCount = drawCount + 1;
+            message.textContent = "무승부";
           }
-        })
-      })
+
+          score.textContent = `승 ${winCount} : 무 ${drawCount} : 패 ${loseCount}`;
+        });
+      });
+  },
+
+  stop: function () {
+    //일단 다른게임에서 사용할 예정
   }
 }

@@ -298,11 +298,82 @@ button {
 
 .game-stage {
     position: absolute;
-    top: 55%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: min(90vw, 480px);
+    top: calc(3vh + 9rem);
+    bottom: 4vh;
+    left: 4vw;
+    right: 4vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
     text-align: center;
+}
+
+/* 
+=======================
+게임 공통 화면 UI
+======================= 
+*/
+
+/* 게임 결과, 안내 */
+.game-message {
+    margin: 0 0 1rem;
+    font-size: 1.4rem;
+}
+
+/* 화면에서 크게 보여야할 것들 */
+.game-display {
+    margin: 0 0 1.5rem;
+    font-size:  2.5rem;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.game-choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-content: center;
+    gap: 2rem;
+    width: 100%;
+    flex: 1;
+}
+
+.game-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 45vh;
+    font-size: clamp(4rem, 20vmin, 10rem);
+    border: 1px solid var(--color-text-soft);
+    border-radius: 16px;
+    background-color: #2a2734;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.game-choice:hover {
+    z-index: 2;
+    transform: translateY(-6px) scale(1.3);
+    border-color: var(--color-fire-inner);
+    background-color: #26222f;
+}
+
+.game-choice:first-child{
+    transform-origin: left center;
+}
+
+.game-choice:last-child{
+    transform-origin: right center;
+}
+
+.game-choice:active {
+    transform: scale(1.15);
+}
+
+.game-info {
+    margin: 1.5rem 0 0;
+    color: var(--color-text-soft);
 }
 
 
